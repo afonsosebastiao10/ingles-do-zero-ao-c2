@@ -1,0 +1,506 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Inglês do Zero ao C2</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f4f1e8; --surface:#ffffff; --surface-2:#efe9da; --surface-3:#e7e0cd;
+    --ink:#182528; --ink-soft:#41565a; --muted:#78888b;
+    --primary:#0e6b6b; --primary-deep:#094f4f; --primary-tint:#dbeae8;
+    --accent:#c9761a; --accent-soft:#f3e4cc;
+    --done:#2f8f5b; --done-soft:#dcefe2;
+    --border:#e0d8c6; --line:rgba(24,37,40,.10);
+    --shadow:0 1px 2px rgba(24,37,40,.05),0 8px 24px -12px rgba(24,37,40,.18);
+    --radius:16px;
+  }
+  :root:not([data-theme="light"]){ }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --bg:#0f1618; --surface:#16211f; --surface-2:#1c2a28; --surface-3:#233330;
+      --ink:#eef3ee; --ink-soft:#b7c4c2; --muted:#829090;
+      --primary:#54b8ae; --primary-deep:#82d0c6; --primary-tint:#173230;
+      --accent:#e7a24d; --accent-soft:#33291a;
+      --done:#5cc78a; --done-soft:#183028;
+      --border:#2a3a38; --line:rgba(238,243,238,.12);
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#0f1618; --surface:#16211f; --surface-2:#1c2a28; --surface-3:#233330;
+    --ink:#eef3ee; --ink-soft:#b7c4c2; --muted:#829090;
+    --primary:#54b8ae; --primary-deep:#82d0c6; --primary-tint:#173230;
+    --accent:#e7a24d; --accent-soft:#33291a;
+    --done:#5cc78a; --done-soft:#183028;
+    --border:#2a3a38; --line:rgba(238,243,238,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box}
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Figtree",system-ui,-apple-system,sans-serif;
+    line-height:1.6; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding-block:0 72px; padding-inline:20px}
+
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif; text-wrap:balance; line-height:1.12; margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Header ---------- */
+  header.top{padding-top:52px; padding-bottom:8px}
+  .kicker{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--primary); font-weight:600; margin-bottom:16px;
+  }
+  h1{font-size:clamp(38px,7vw,66px); font-weight:600; letter-spacing:-.02em}
+  h1 em{font-style:normal; color:var(--accent)}
+  .lede{font-size:clamp(17px,2.4vw,20px); color:var(--ink-soft); max-width:60ch; margin-top:18px}
+
+  /* ---------- Progress bar ---------- */
+  .progress-shell{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    margin-top:36px; padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .progress-row{display:flex; align-items:center; gap:14px}
+  .progress-track{flex:1; height:10px; border-radius:99px; background:var(--surface-3); overflow:hidden}
+  .progress-fill{height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg,var(--primary),var(--accent)); transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .progress-label{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--ink-soft); white-space:nowrap; font-weight:500}
+  .progress-label b{color:var(--ink); font-weight:600}
+  .reset-btn{background:none; border:1px solid var(--border); color:var(--muted); font:inherit; font-size:12px;
+    padding:5px 11px; border-radius:99px; cursor:pointer}
+  .reset-btn:hover{color:var(--ink); border-color:var(--muted)}
+
+  /* ---------- Panels ---------- */
+  section{margin-top:56px}
+  .panel{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:26px 26px 24px; box-shadow:var(--shadow)}
+  .panel.method{border-left:4px solid var(--primary)}
+  .panel.note{background:var(--accent-soft); border-color:transparent}
+  .panel h2{font-size:26px; margin-bottom:6px}
+  .panel p{color:var(--ink-soft); margin:10px 0 0}
+  .panel p strong{color:var(--ink)}
+  .method-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:20px}
+  .mcard{background:var(--surface-2); border-radius:12px; padding:15px 16px}
+  .mcard .n{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--primary); font-weight:600}
+  .mcard h4{margin:6px 0 4px; font-size:15px; font-family:"Figtree",sans-serif; font-weight:700; color:var(--ink)}
+  .mcard p{margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.5}
+
+  /* ---------- Section titles ---------- */
+  .sec-head{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:6px}
+  .sec-head .idx{font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--accent); font-weight:600}
+  .sec-head h2{font-size:clamp(24px,4vw,34px); font-weight:600}
+  .sec-sub{color:var(--ink-soft); margin:2px 0 22px; max-width:64ch}
+
+  .level-tag{font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; letter-spacing:.04em;
+    padding:3px 8px; border-radius:6px; background:var(--primary-tint); color:var(--primary-deep); white-space:nowrap}
+
+  /* ---------- Chapter cards ---------- */
+  .chapters{display:flex; flex-direction:column; gap:12px}
+  .chap{background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden;
+    transition:border-color .2s, background .2s}
+  .chap-head{display:flex; align-items:flex-start; gap:14px; padding:16px 18px; cursor:pointer; user-select:none}
+  .chk{flex-shrink:0; width:24px; height:24px; border-radius:7px; border:2px solid var(--border);
+    background:var(--surface-2); display:grid; place-items:center; margin-top:2px; transition:.18s}
+  .chk svg{width:14px; height:14px; stroke:#fff; stroke-width:3.5; fill:none; opacity:0; transform:scale(.4); transition:.18s}
+  .chap.done .chk{background:var(--done); border-color:var(--done)}
+  .chap.done .chk svg{opacity:1; transform:scale(1)}
+  .chap.done{background:var(--done-soft); border-color:color-mix(in srgb,var(--done) 40%,transparent)}
+  .chap.done .chap-title{color:var(--ink-soft)}
+  .chap-main{flex:1; min-width:0}
+  .chap-top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .chap-num{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--muted); font-weight:600}
+  .chap-title{font-family:"Figtree",sans-serif; font-weight:700; font-size:16.5px; color:var(--ink); margin:0}
+  .chap-gloss{color:var(--muted); font-size:14px; font-style:italic}
+  .star{color:var(--accent); font-size:13px; letter-spacing:1px}
+  .chevron{flex-shrink:0; color:var(--muted); transition:transform .25s; margin-top:4px}
+  .chap.open .chevron{transform:rotate(90deg)}
+  .chap-body{display:none; padding:0 18px 18px 56px}
+  .chap.open .chap-body{display:block}
+  .chap-body .obj{color:var(--ink-soft); font-size:14.5px; margin:0 0 12px}
+  .chap-body ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:5px}
+  .chap-body li{font-size:14px; color:var(--ink-soft)}
+  .chap-body li b{color:var(--ink); font-weight:600}
+  .can-do{margin-top:14px; padding:11px 14px; background:var(--surface-2); border-radius:10px;
+    font-size:13.5px; display:flex; gap:9px; align-items:flex-start}
+  .can-do .cd-lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:600; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--done); background:var(--done-soft); padding:3px 7px; border-radius:5px; white-space:nowrap; margin-top:1px}
+  .can-do span.txt{color:var(--ink); font-style:italic}
+  .ipa{font-family:"IBM Plex Mono",monospace; background:var(--primary-tint); color:var(--primary-deep);
+    padding:1px 6px; border-radius:5px; font-size:13px}
+
+  /* ---------- Axes (transversal) ---------- */
+  .axes{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+  .axis{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 18px 16px;
+    border-top:4px solid var(--primary)}
+  .axis.a2{border-top-color:var(--accent)}
+  .axis.a3{border-top-color:var(--done)}
+  .axis.a4{border-top-color:#8a63c9}
+  .axis h4{font-family:"Fraunces",serif; font-size:19px; font-weight:600; margin:0 0 8px; color:var(--ink)}
+  .axis p{margin:0; font-size:14px; color:var(--ink-soft); line-height:1.55}
+  .axis .tag{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted);
+    margin-top:10px; letter-spacing:.04em}
+
+  .foot{margin-top:64px; text-align:center; color:var(--muted); font-size:13.5px; line-height:1.7}
+  .foot .mono{color:var(--ink-soft)}
+
+  .theme-toggle{position:fixed; top:14px; right:14px; z-index:40; width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--border); background:var(--surface); color:var(--ink); cursor:pointer; font-size:16px;
+    display:grid; place-items:center; box-shadow:var(--shadow)}
+
+  @media(max-width:520px){
+    .chap-body{padding-left:18px}
+    header.top{padding-top:40px}
+  }
+</style>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">◐</button>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Plano de estudos · PT → EN · A1 a C2</div>
+    <h1>Inglês, do <em>zero</em> ao domínio total</h1>
+    <p class="lede">Um percurso completo, capítulo a capítulo — construído à tua volta: bases sólidas primeiro, e depois foco duro nos teus três pontos fracos: <strong>conjugação dos verbos</strong>, <strong>vocabulário</strong> e <strong>pronúncia</strong>. Marca cada capítulo à medida que o dominas.</p>
+  </header>
+
+  <div class="progress-shell">
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+      <div class="progress-label"><b id="pcount">0</b> / <span id="ptotal">0</span> capítulos</div>
+      <button class="reset-btn" id="resetBtn">Repor</button>
+    </div>
+  </div>
+
+  <!-- COMO VAMOS TRABALHAR -->
+  <section>
+    <div class="panel method">
+      <h2>Como vamos trabalhar nesta sessão</h2>
+      <p>O foco é <strong>falar</strong>. Nas nossas sessões escreves em inglês (respostas, descrições, role-plays), eu corrijo <strong>na hora</strong> — gramática, escolha de palavras e ordem — e dou-te sempre a <strong>pronúncia em fonética</strong> para leres em voz alta.</p>
+      <p><strong>Nota honesta sobre a voz:</strong> aqui no chat não te consigo <em>ouvir</em> em tempo real. Por isso a pronúncia trabalha-se assim: eu escrevo o som em <span class="ipa">/IPA/</span> + aproximação em português, tu lês em voz alta e gravas no telemóvel, e usamos a técnica de <strong>shadowing</strong> (repetir por cima de áudio real). Tudo o resto — gramática, verbos, vocabulário, fluência, construção de frases — treinamos a 100% aqui.</p>
+      <div class="method-grid">
+        <div class="mcard"><div class="n">01</div><h4>Falar primeiro</h4><p>Cada capítulo acaba com um mini-diálogo ou desafio de fala. Erras, eu corrijo, repetes.</p></div>
+        <div class="mcard"><div class="n">02</div><h4>Correção imediata</h4><p>Marco o erro, dou a versão certa e a regra por trás. Aprende-se com o próprio erro.</p></div>
+        <div class="mcard"><div class="n">03</div><h4>Pronúncia guiada</h4><p>Sempre em <span class="ipa">/IPA/</span> + som em PT. Tu lês alto e gravas para comparar.</p></div>
+        <div class="mcard"><div class="n">04</div><h4>Repetição espaçada</h4><p>Verbos e vocabulário voltam sessão após sessão até ficarem automáticos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel note">
+      <h2 style="font-size:21px">Já és B2 — então porquê começar do início?</h2>
+      <p style="color:var(--ink)">Porque tu próprio disseste que te faltam bases. Fazemos uma <strong>passagem rápida</strong> pelos Módulos 0 e 1 (podes marcá-los depressa se já dominas), tapamos os buracos, e concentramos a energia no que te trava mesmo: o <strong>sistema de tempos verbais completo</strong> (Módulo 3), o vocabulário de nível alto e a pronúncia. É assim que se sai do "entendo tudo mas travo a falar" para o C1/C2.</p>
+    </div>
+  </section>
+
+  <!-- MÓDULO 0 -->
+  <section>
+    <div class="sec-head"><span class="idx">MÓDULO 0</span><h2>O motor da pronúncia &amp; diagnóstico</h2><span class="level-tag">FUNDAÇÃO</span></div>
+    <p class="sec-sub">Antes da gramática, o ouvido e a boca. Aqui atacamos os sons que o português não tem — a causa nº1 do "sotaque" e de não te entenderem à primeira.</p>
+    <div class="chapters" data-module></div>
+  </section>
+
+  <!-- MÓDULO 1 -->
+  <section>
+    <div class="sec-head"><span class="idx">MÓDULO 1</span><h2>Fundações essenciais</h2><span class="level-tag">A1 · A2</span></div>
+    <p class="sec-sub">As vigas mestras. Mesmo sabendo muito, é aqui que se corrigem os automatismos errados que ninguém te apontou.</p>
+    <div class="chapters" data-module></div>
+  </section>
+
+  <!-- MÓDULO 2 -->
+  <section>
+    <div class="sec-head"><span class="idx">MÓDULO 2</span><h2>O salto da conjugação</h2><span class="level-tag">B1</span></div>
+    <p class="sec-sub">O nível intermédio verdadeiro. Aqui entram os tempos que o português não tem da mesma forma — a raiz do teu problema com os verbos.</p>
+    <div class="chapters" data-module></div>
+  </section>
+
+  <!-- MÓDULO 3 -->
+  <section>
+    <div class="sec-head"><span class="idx">MÓDULO 3</span><h2>Domínio do sistema verbal</h2><span class="level-tag">B2</span></div>
+    <p class="sec-sub">O coração do teu objetivo. Sais daqui a conjugar qualquer verbo, em qualquer tempo, sem hesitar — o que separa o "bom" do "impressionante".</p>
+    <div class="chapters" data-module></div>
+  </section>
+
+  <!-- MÓDULO 4 -->
+  <section>
+    <div class="sec-head"><span class="idx">MÓDULO 4</span><h2>Fluência, nuance &amp; naturalidade</h2><span class="level-tag">C1 · C2</span></div>
+    <p class="sec-sub">O acabamento. Estruturas de nativo, ironia, registo, e a pronúncia ligada (connected speech) que faz soar fluente de verdade.</p>
+    <div class="chapters" data-module></div>
+  </section>
+
+  <!-- EIXOS TRANSVERSAIS -->
+  <section>
+    <div class="sec-head"><span class="idx">EIXOS</span><h2>Trabalhados em todas as sessões</h2></div>
+    <p class="sec-sub">Estes quatro não são capítulos — correm em paralelo do início ao fim, um bocadinho em cada sessão.</p>
+    <div class="axes">
+      <div class="axis"><h4>Fala (o foco)</h4><p>Shadowing, descrever→narrar→argumentar, role-plays de negócio, e "fluency drills" cronometrados (falar X minutos sem parar sobre um tema).</p><div class="tag">// todas as sessões</div></div>
+      <div class="axis a2"><h4>Vocabulário</h4><p>De ~2000 para 5000+ famílias de palavras, por temas (negócios, tecnologia, dia-a-dia) e sempre em <em>collocations</em>, não palavras soltas.</p><div class="tag">// 10–15 palavras/sessão</div></div>
+      <div class="axis a3"><h4>Verbos</h4><p>Domínio dos irregulares (a lista das ~120) + drills de contraste de tempos até saírem automáticos. O teu ponto fraco nº1.</p><div class="tag">// revisão espaçada</div></div>
+      <div class="axis a4"><h4>Pronúncia &amp; Escuta</h4><p>Minimal pairs (<span class="ipa">ship</span> vs <span class="ipa">sheep</span>), IPA, entoação, e transcrição do que ouves para afinar o ouvido.</p><div class="tag">// gravar &amp; comparar</div></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <p class="mono">O teu percurso · guarda esta página e vai marcando</p>
+    <p>Feito à tua medida, Afonso. Quando quiseres começar, é só dizeres "vamos ao Capítulo X" — ou deixa-me escolher por onde começar.</p>
+  </div>
+
+</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const MODULES = [
+  /* MÓDULO 0 */[
+    {id:"0.1", t:"Diagnóstico", g:"onde estás mesmo", obj:"Mapear o que já sabes e isolar os buracos reais antes de avançar.",
+     items:["O <b>mapa dos 12 tempos verbais</b> — vais ver quais já usas e quais evitas","Auto-avaliação de fala: gravares-te a responder a 3 perguntas","Identificar os teus erros-padrão (os que se repetem)"],
+     cd:"I can explain what my weak points in English are."},
+    {id:"0.2", t:"O alfabeto fonético (IPA)", g:"ler os sons", obj:"Aprender a ler a fonética para nunca mais adivinhar como se diz uma palavra.",
+     items:["Os 44 sons do inglês vs as ~28 do português","Porque <b>a escrita mente</b>: <span class='ipa'>through / though / tough</span> lêem-se de 3 formas","Usar o dicionário fonético a teu favor"],
+     cd:"I can read the phonetic spelling of a new word and say it right."},
+    {id:"0.3", t:"As vogais inglesas", g:"o som que muda tudo", obj:"Dominar as vogais curtas/longas e o schwa — o som mais comum do inglês.",
+     items:["Curta vs longa: <span class='ipa'>/ɪ/</span> (ship) vs <span class='ipa'>/iː/</span> (sheep)","O <b>schwa <span class='ipa'>/ə/</span></b> — o 'â' preguiçoso em <em>about, teacher, doctor</em>","Ditongos: <span class='ipa'>/eɪ/</span> (day), <span class='ipa'>/aʊ/</span> (now)"],
+     cd:"I can hear and produce the difference between 'ship' and 'sheep'."},
+    {id:"0.4", t:"Consoantes difíceis para portugueses", g:"TH, R, H, W", obj:"Atacar os sons que denunciam o sotaque português.",
+     items:["<b>TH</b>: <span class='ipa'>/θ/</span> (think) e <span class='ipa'>/ð/</span> (this) — não é 'f' nem 'd'","<b>R</b> inglês <span class='ipa'>/r/</span> vs o 'rr' português; <b>H</b> aspirado (<em>house</em>, não 'ouse')","<b>W vs V</b> (<em>vest</em> vs <em>west</em>) e consoantes finais que não se comem"],
+     cd:"I can say 'I think this is the third thing' clearly."},
+    {id:"0.5", t:"Acento, ritmo e melodia", g:"stress & rhythm", obj:"Perceber que o inglês é 'stress-timed' — a música da língua.",
+     items:["<b>Word stress</b>: PRE-sent (nome) vs pre-SENT (verbo)","<b>Sentence stress</b>: só as palavras importantes ganham força","O ritmo que faz soar natural em vez de 'robô'"],
+     cd:"I can stress the right syllable in long words."},
+  ],
+  /* MÓDULO 1 */[
+    {id:"1.1", t:"Verbo 'to be' + pronomes", g:"am / is / are", obj:"A base de tudo: ser/estar e os pronomes pessoais.",
+     items:["I am, you are, he/she/it is, we/they are","Contrações: I'm, you're, it's, they're","Perguntas e negativas: <em>Are you…? / I'm not…</em>"],
+     cd:"I can introduce myself and describe people accurately."},
+    {id:"1.2", t:"Artigos e substantivos", g:"a / an / the / plurais", obj:"Quando usar a, an, the — ou nada.",
+     items:["<b>a</b> vs <b>an</b> (a house, an hour — pelo <em>som</em>)","<b>the</b> (específico) vs artigo zero (geral)","Plurais irregulares: child→children, man→men, foot→feet"],
+     cd:"I can use articles correctly without thinking."},
+    {id:"1.3", t:"Present Simple", g:"rotinas & factos", obj:"O presente das rotinas — e o famoso -s da 3ª pessoa.",
+     items:["He work<b>s</b>, she studi<b>es</b>, it go<b>es</b> (o -s que os portugueses esquecem)","Negativa <b>don't / doesn't</b>; perguntas <b>do / does</b>","Advérbios de frequência: always, usually, never"],
+     cd:"I can talk about my daily routine and my business."},
+    {id:"1.4", t:"Present Continuous", g:"a acontecer agora", obj:"be + -ing, e quando NÃO usar simple.",
+     items:["I'm working, they're building the site","Simple (rotina) vs Continuous (agora): <em>I work</em> vs <em>I'm working</em>","Verbos de estado que não levam -ing (know, want, like)"],
+     cd:"I can describe what is happening right now vs in general."},
+    {id:"1.5", t:"Past Simple: to be & regulares", g:"was / were / -ed", obj:"O passado básico — a espinha dorsal de qualquer história.",
+     items:["was / were","Regulares -ed e a sua <b>pronúncia tripla</b>: <span class='ipa'>/t/</span> worked, <span class='ipa'>/d/</span> played, <span class='ipa'>/ɪd/</span> wanted","Negativa/pergunta com <b>didn't / did</b>"],
+     cd:"I can tell a simple story about yesterday."},
+    {id:"1.6", t:"Past Simple: verbos irregulares", g:"a lista essencial", obj:"Dominar as ~60 irregulares mais usadas — sem elas não há passado.", star:true,
+     items:["go→went, have→had, make→made, take→took, get→got","As 3 colunas (base / past / participle) — começamos as fundações do particípio","Drills de reconhecimento rápido"],
+     cd:"I can use the most common irregular verbs in the past without hesitating."},
+    {id:"1.7", t:"Futuro básico: will vs going to", g:"planos & previsões", obj:"As duas formas de futuro e quando cada uma.",
+     items:["<b>going to</b> = plano/intenção (<em>I'm going to launch it</em>)","<b>will</b> = decisão na hora, promessa, previsão","Contrações: I'll, won't"],
+     cd:"I can talk about my plans and make predictions."},
+    {id:"1.8", t:"There is/are · have got · posse", g:"existência & posse", obj:"Dizer o que existe e o que é de quem.",
+     items:["There is / There are (+ some/any)","have got vs have","Possessivos: my/mine, 's do genitivo (John's car)"],
+     cd:"I can describe a place and say what belongs to whom."},
+    {id:"1.9", t:"Quantificadores", g:"some / any / much / many", obj:"Contáveis vs incontáveis e quanto de cada coisa.",
+     items:["some/any, much/many, a lot of","(a) few vs (a) little","too much / too many / enough"],
+     cd:"I can talk about quantities correctly."},
+    {id:"1.10", t:"Comparativos e superlativos", g:"maior, o melhor", obj:"Comparar coisas sem erros.",
+     items:["-er / more (bigger, more expensive)","the -est / the most (the best, the most useful)","as … as; irregulares good→better→best"],
+     cd:"I can compare products, prices and options."},
+    {id:"1.11", t:"Preposições de tempo e lugar", g:"in / on / at", obj:"O campo minado das preposições — começar a domá-lo.",
+     items:["Tempo: at 5pm, on Monday, in July","Lugar: in the room, on the table, at work","Movimento: to, into, from"],
+     cd:"I can place events in time and space correctly."},
+    {id:"1.12", t:"Modais básicos", g:"can / must / should", obj:"Habilidade, obrigação e conselho.",
+     items:["can / can't (habilidade e permissão)","must / have to (obrigação); should (conselho)","Sem 'to' depois do modal: <em>I can swim</em> (não 'can to')"],
+     cd:"I can give advice, ask permission and express obligation."},
+  ],
+  /* MÓDULO 2 */[
+    {id:"2.1", t:"Present Perfect", g:"have + particípio", obj:"O tempo que o português não tem igual — passado ligado ao presente.", star:true,
+     items:["have/has + past participle (I have finished)","Experiências de vida: <em>I've been to London</em>","Resultado no presente: <em>I've lost my keys</em> (ainda perdidas)"],
+     cd:"I can talk about life experiences and recent results."},
+    {id:"2.2", t:"Present Perfect vs Past Simple", g:"o erro clássico do português", obj:"Saber qual usar — o maior tropeço de PT→EN.", star:true,
+     items:["<b>for / since</b> (for 3 years / since 2020)","already / yet / just / ever / never","'I have done' (quando não dizes quando) vs 'I did' (tempo terminado)"],
+     cd:"I can choose correctly between 'I did' and 'I have done'."},
+    {id:"2.3", t:"Past Continuous", g:"estava a fazer", obj:"Ação em curso no passado + interrupção.",
+     items:["was/were + -ing","<b>when</b> vs <b>while</b>: <em>While I was working, the phone rang</em>","Cenário de fundo numa história"],
+     cd:"I can set the scene when telling a story."},
+    {id:"2.4", t:"Past Perfect", g:"o passado antes do passado", obj:"Had + particípio para ordenar acontecimentos.",
+     items:["had + past participle (I had already left)","Ordem no tempo: o que aconteceu primeiro","Contraste com past simple numa narrativa"],
+     cd:"I can order two past events clearly."},
+    {id:"2.5", t:"Formas de futuro completas", g:"4 maneiras de dizer o futuro", obj:"Escolher entre will, going to, present continuous e present simple.",
+     items:["present continuous para arranjos (<em>I'm meeting him at 3</em>)","present simple para horários (<em>the train leaves at 6</em>)","Revisão will vs going to em contexto real"],
+     cd:"I can choose the natural future form for each situation."},
+    {id:"2.6", t:"Present Perfect Continuous", g:"tenho estado a fazer", obj:"Duração até agora, com ênfase na atividade.",
+     items:["have/has been + -ing","<em>I've been learning English for months</em>","Contraste com present perfect simple (resultado vs duração)"],
+     cd:"I can emphasise how long I've been doing something."},
+    {id:"2.7", t:"First Conditional", g:"se… então (real)", obj:"Consequências reais no futuro.",
+     items:["If + present, … will + base","<em>If I practise, I'll improve</em>","when vs if; unless (= if not)"],
+     cd:"I can talk about real future consequences."},
+    {id:"2.8", t:"Second Conditional", g:"se fosse… (hipótese)", obj:"Situações imaginárias/improváveis.", star:true,
+     items:["If + past, … would + base","<em>If I had more time, I would travel</em>","<b>were</b> para todos: <em>If I were you…</em>"],
+     cd:"I can give advice and imagine hypothetical situations."},
+    {id:"2.9", t:"Gerúndio vs Infinitivo", g:"-ing ou to?", obj:"Que forma vem depois de cada verbo — erro muito comum.", star:true,
+     items:["enjoy/avoid/finish + -ing; want/decide/hope + to","Preposição sempre + -ing (<em>good at cooking</em>)","Mudança de sentido: stop to do vs stop doing"],
+     cd:"I can pick '-ing' or 'to' after a verb correctly."},
+    {id:"2.10", t:"Voz passiva (present & past)", g:"é/foi feito", obj:"Focar na ação, não em quem a faz.",
+     items:["be + past participle (<em>The site is updated daily</em>)","<em>The order was sent yesterday</em>","by + agente quando importa"],
+     cd:"I can describe processes and results in the passive."},
+    {id:"2.11", t:"Orações relativas", g:"who / which / that / where", obj:"Juntar frases e dar detalhe.",
+     items:["who (pessoas), which (coisas), that (ambos)","where, whose","Omitir o pronome relativo quando é objeto"],
+     cd:"I can add detail to a noun with a relative clause."},
+    {id:"2.12", t:"Phrasal verbs — fundações", g:"as 50 essenciais", obj:"Os verbos que os nativos usam a toda a hora.",
+     items:["get up, turn on/off, look for, give up, find out","Separáveis vs inseparáveis (<em>turn it off</em>)","Blocos por tema (rotina, trabalho, tecnologia)"],
+     cd:"I can use common phrasal verbs naturally."},
+  ],
+  /* MÓDULO 3 */[
+    {id:"3.1", t:"O sistema completo dos 12 tempos", g:"o mapa mestre", obj:"Ver TODOS os tempos num só mapa e contrastá-los — o teu objetivo central.", star:true,
+     items:["Simple / Continuous / Perfect / Perfect Continuous × passado, presente, futuro","Um único verbo (work) conjugado nas 12 formas","Drills de escolha rápida em contexto"],
+     cd:"I can conjugate any verb in any of the 12 tenses on demand."},
+    {id:"3.2", t:"Third & Mixed Conditionals", g:"se tivesse feito…", obj:"Arrependimentos e hipóteses no passado.",
+     items:["If + past perfect, … would have + participle","<em>If I had studied, I would have passed</em>","Misto: passado→presente (<em>If I had saved, I'd be rich now</em>)"],
+     cd:"I can talk about past regrets and unreal past situations."},
+    {id:"3.3", t:"Wish / If only", g:"quem me dera", obj:"Exprimir desejos e arrependimentos.",
+     items:["wish + past (desejo presente): <em>I wish I had more time</em>","wish + past perfect (arrependimento): <em>I wish I hadn't said that</em>","wish + would (queixa): <em>I wish it would stop raining</em>"],
+     cd:"I can express wishes and regrets naturally."},
+    {id:"3.4", t:"Modais de dedução", g:"deve ser / não pode ser", obj:"Especular sobre presente e passado com confiança.", star:true,
+     items:["Presente: must be / can't be / might be","Passado: <b>must have</b> done, <b>can't have</b> done, <b>should have</b> done","might/could have para possibilidade passada"],
+     cd:"I can speculate about situations with the right degree of certainty."},
+    {id:"3.5", t:"used to / be used to / get used to", g:"o trio traiçoeiro", obj:"Três estruturas parecidas, três sentidos diferentes.",
+     items:["<b>used to</b> + base = hábito passado (<em>I used to smoke</em>)","<b>be used to</b> + -ing = estar habituado","<b>get used to</b> + -ing = habituar-se"],
+     cd:"I can distinguish these three structures without confusion."},
+    {id:"3.6", t:"Passiva avançada & Causative", g:"mandar fazer", obj:"Passiva em todos os tempos + 'have something done'.",
+     items:["Passiva em perfect/future/modal","<b>Causative</b>: <em>I had my car repaired</em> (mandei arranjar)","get something done (informal)"],
+     cd:"I can say I arranged for something to be done for me."},
+    {id:"3.7", t:"Reported Speech", g:"discurso indireto", obj:"Contar o que alguém disse — com o 'recuo' dos tempos.",
+     items:["Backshift: 'I am tired' → he said he <b>was</b> tired","Perguntas reportadas: <em>he asked if/whether…</em>","say vs tell; mudança de tempo/lugar (now→then)"],
+     cd:"I can report what someone said or asked."},
+    {id:"3.8", t:"Relativas definidas vs não-definidas", g:"vírgulas que mudam o sentido", obj:"Nível avançado das relativas + formas reduzidas.",
+     items:["Defining (sem vírgulas) vs non-defining (com vírgulas)","Reduzidas: <em>the man talking to Sara</em> (= who is talking)","which a referir a frase inteira"],
+     cd:"I can use both clause types and reduce them for style."},
+    {id:"3.9", t:"Conectores de discurso", g:"however / although / despite", obj:"Ligar ideias como um escritor, não como uma lista.",
+     items:["Contraste: although / even though / despite / in spite of","Causa/efeito: therefore, as a result, due to","Adição/sequência: moreover, furthermore, in addition"],
+     cd:"I can connect ideas smoothly in speech and writing."},
+    {id:"3.10", t:"Collocations & chunks", g:"palavras que andam juntas", obj:"Soar natural: make/do, strong/heavy, e blocos fixos.",
+     items:["make a decision vs do homework","strong coffee, heavy rain, fast food","Blocos: <em>as far as I'm concerned, to be honest</em>"],
+     cd:"I can use natural word combinations instead of translating."},
+    {id:"3.11", t:"Phrasal verbs avançados & word formation", g:"construir palavras", obj:"Expandir o léxico por dentro das palavras.",
+     items:["Phrasal verbs de negócios: carry out, set up, take over, scale up","Prefixos: un-, dis-, over-, mis-; sufixos: -ment, -ness, -able","Famílias: decide→decision→decisive→decisively"],
+     cd:"I can expand my vocabulary by building word families."},
+    {id:"3.12", t:"Artigos & determinantes avançado", g:"o nível que quase ninguém acerta", obj:"Os últimos 10% do uso de a/the que soam a nativo.",
+     items:["Artigo zero com generalizações e abstratos","the com únicos, superlativos, e alguns nomes próprios","Erros fossilizados típicos de PT"],
+     cd:"I can use articles at a near-native level."},
+  ],
+  /* MÓDULO 4 */[
+    {id:"4.1", t:"Inversão & ênfase", g:"never have I seen…", obj:"Estruturas dramáticas de nível avançado.",
+     items:["Negative inversion: <em>Never have I…, Not only… but also…</em>","Only then did I realise…","Efeito de formalidade e ênfase"],
+     cd:"I can use inversion for emphasis in formal speech."},
+    {id:"4.2", t:"Cleft sentences", g:"o que eu preciso é…", obj:"Reorganizar a frase para dar destaque.",
+     items:["<em>It was John who called</em> (não outra pessoa)","<em>What I need is more time</em>","The thing that bothers me is…"],
+     cd:"I can restructure sentences to highlight what matters."},
+    {id:"4.3", t:"Condicionais & hipóteses avançadas", g:"were to / should you", obj:"As formas cultas do 'se'.",
+     items:["<em>Were I to…, Should you need…, Had I known…</em>","provided/providing that, as long as, unless","Condicionais sem 'if'"],
+     cd:"I can use advanced conditional structures fluently."},
+    {id:"4.4", t:"Subjuntivo & unreal past", g:"it's time you… / I'd rather", obj:"O passado 'irreal' em estruturas idiomáticas.",
+     items:["<em>It's (high) time you left</em>","<em>I'd rather you didn't</em> / <em>I'd rather you hadn't</em>","<em>as if / as though</em> + past; suppose/imagine"],
+     cd:"I can use unreal past structures naturally."},
+    {id:"4.5", t:"Modalidade subtil & hedging", g:"soar diplomático", obj:"Suavizar afirmações — essencial em negócios.",
+     items:["tend to, be likely to, be bound to","would/could/might para cautela","It seems / appears that…; downtoners (rather, fairly, quite)"],
+     cd:"I can soften statements and sound diplomatic."},
+    {id:"4.6", t:"Idioms, registo & tom", g:"formal ↔ gíria", obj:"Escolher o registo certo e perceber expressões idiomáticas.",
+     items:["Formal vs neutro vs informal vs slang","Idioms úteis: <em>get the ball rolling, touch base, a ballpark figure</em>","Ler o tom: sarcasmo, understatement britânico"],
+     cd:"I can switch register to match the situation."},
+    {id:"4.7", t:"Nuance de vocabulário", g:"quase-sinónimos", obj:"A diferença fina entre palavras 'iguais'.",
+     items:["big/large/huge/massive; say/tell/speak/talk","Conotação: slim vs skinny, confident vs arrogant","Palavras precisas em vez de vagas (nice, good, thing)"],
+     cd:"I can choose the precise word instead of a vague one."},
+    {id:"4.8", t:"Coesão & discurso avançado", g:"debate, negócio, apresentação", obj:"Estruturar um discurso longo com fluidez.",
+     items:["Sinalizar argumentos, concordar/discordar com nuance","Referenciar, parafrasear, resumir","Apresentar, negociar, persuadir em inglês"],
+     cd:"I can hold a structured argument or presentation in English."},
+    {id:"4.9", t:"Connected speech & entoação", g:"o segredo do 'soar fluente'", obj:"Ligar as palavras como um nativo — o toque final da pronúncia.", star:true,
+     items:["Linking: <em>an_apple, turn_it_off</em>; elision (comer sons)","Weak forms: <em>to, and, of, for</em> viram <span class='ipa'>/ə/</span>","Entoação: subir/descer, e ênfase que muda o sentido"],
+     cd:"I can speak with natural rhythm, linking and intonation."},
+  ],
+];
+
+/* ---------------- RENDER ---------------- */
+const check = '<svg viewBox="0 0 20 20"><polyline points="4,10 9,15 16,5"/></svg>';
+const mods = document.querySelectorAll('[data-module]');
+let total = 0;
+MODULES.forEach((chaps, mi)=>{
+  const host = mods[mi];
+  chaps.forEach(c=>{
+    total++;
+    const key = "eng-"+c.id;
+    const li = document.createElement('div');
+    li.className='chap'; li.dataset.key=key;
+    li.innerHTML = `
+      <div class="chap-head">
+        <div class="chk" role="checkbox" aria-checked="false" tabindex="0" aria-label="Marcar como dominado">${check}</div>
+        <div class="chap-main">
+          <div class="chap-top">
+            <span class="chap-num">${c.id}</span>
+            <h3 class="chap-title">${c.t}</h3>
+            <span class="chap-gloss">${c.g}</span>
+            ${c.star?'<span class="star">★ ponto-chave</span>':''}
+          </div>
+        </div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,4 10,8 6,12"/></svg>
+      </div>
+      <div class="chap-body">
+        <p class="obj">${c.obj}</p>
+        <ul>${c.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+        <div class="can-do"><span class="cd-lbl">Consegues</span><span class="txt">"${c.cd}"</span></div>
+      </div>`;
+    host.appendChild(li);
+  });
+});
+document.getElementById('ptotal').textContent = total;
+
+/* ---------------- STATE ---------------- */
+const store = {
+  get(k){ try{ return localStorage.getItem(k)==='1'; }catch(e){ return false; } },
+  set(k,v){ try{ v?localStorage.setItem(k,'1'):localStorage.removeItem(k); }catch(e){} }
+};
+function refresh(){
+  let done=0;
+  document.querySelectorAll('.chap').forEach(ch=>{ if(ch.classList.contains('done')) done++; });
+  document.getElementById('pcount').textContent=done;
+  document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+}
+document.querySelectorAll('.chap').forEach(ch=>{
+  const key=ch.dataset.key;
+  const chk=ch.querySelector('.chk');
+  if(store.get(key)){ ch.classList.add('done'); chk.setAttribute('aria-checked','true'); }
+  function toggleDone(e){
+    e.stopPropagation();
+    const now=!ch.classList.contains('done');
+    ch.classList.toggle('done',now);
+    chk.setAttribute('aria-checked',now);
+    store.set(key,now);
+    refresh();
+  }
+  chk.addEventListener('click',toggleDone);
+  chk.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleDone(e);} });
+  ch.querySelector('.chap-head').addEventListener('click',()=>ch.classList.toggle('open'));
+});
+refresh();
+
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  document.querySelectorAll('.chap').forEach(ch=>{
+    ch.classList.remove('done');
+    ch.querySelector('.chk').setAttribute('aria-checked','false');
+    store.set(ch.dataset.key,false);
+  });
+  refresh();
+});
+
+/* ---------------- THEME ---------------- */
+const tt=document.getElementById('themeToggle');
+tt.addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme');
+  let next;
+  if(cur==='dark') next='light';
+  else if(cur==='light') next='dark';
+  else next=window.matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+});
+</script>
+
+</body></html>
